@@ -11,6 +11,8 @@ en:
       receiver_missing: "Add a Lightning receiver address"
       receiver_too_long: "Receiver is too long (max %{max} characters)"
       receiver_whitespace: "Receiver cannot contain whitespace"
+      receiver_invalid: "Receiver should be a Lightning address, LNURL, or URL"
     errors:
       not_enabled: "Breez tipping is not enabled."
       csp_blocked: "Breez WASM failed to load. Add 'wasm-unsafe-eval' to content_security_policy_script_src and reload."
+      csp_connect: "Allow Breez endpoints in content_security_policy_connect_src if your policy is restricted."

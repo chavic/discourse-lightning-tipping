@@ -71,6 +71,17 @@ export default class BreezTipPreferences extends Component {
         message: i18n("breez_tip.validation.receiver_whitespace"),
       });
     }
+
+    const looksLikeLightningAddress = trimmed.match(/\A[^@\s]+@[^@\s]+\.[^@\s]+\z/);
+    const looksLikeLnurl = trimmed.toLowerCase().startsWith("lnurl");
+    const looksLikeUrl = trimmed.match(/^https?:\/\//i);
+
+    if (trimmed && !(looksLikeLightningAddress || looksLikeLnurl || looksLikeUrl)) {
+      addError("receiver", {
+        title: i18n("breez_tip.modal.receiver"),
+        message: i18n("breez_tip.validation.receiver_invalid"),
+      });
+    }
   }
 
   /**

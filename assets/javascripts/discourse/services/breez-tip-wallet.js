@@ -11,6 +11,7 @@ const STORAGE_KEY = "breez_tip_wallet_v1";
  */
 export default class BreezTipWallet extends Service {
   @service siteSettings;
+  @service currentUser;
 
   /**
    * Whether the Breez SDK client is connected and ready to send payments.
@@ -39,6 +40,8 @@ export default class BreezTipWallet extends Service {
    * @type {{ feesSat: number, destination: object }|null}
    */
   @tracked prepareSummary = null;
+  @tracked unlockAttempts = 0;
+  @tracked currentUserId = null;
 
   #sdkModule = null;
   #sdk = null;
@@ -88,22 +91,27 @@ export default class BreezTipWallet extends Service {
         mnemonic: unlockedMnemonic,
       });
       this.isReady = true;
+      this.unlockAttempts = 0;
+      this.currentUserId = this.currentUser?.id;
       if (rememberSession) {
         this.#sessionMnemonic = unlockedMnemonic;
       }
       return this.#sdk;
     } catch (error) {
-      throw this.#buildError(
-        "connect_failed",
-        error.message || i18n("breez_tip.modal.connect_error"),
-        error
-      );
+      const message =
+        error?.message?.includes("Content Security Policy") ||
+        error?.message?.includes("WASM")
+          ? i18n("breez_tip.errors.csp_blocked")
+          : error.message || i18n("breez_tip.modal.connect_error");
+
+      throw this.#buildError("connect_failed", message, error);
     } finally {
       this.isLoading = false;
     }
   }
 
   async unlockStoredWallet(passphrase, rememberSession) {
+    await this.#incrementUnlockAttempts();
     const mnemonic = await this.#decryptStored(passphrase);
     return this.ensureReady({ mnemonic, rememberSession });
   }
@@ -118,6 +126,7 @@ export default class BreezTipWallet extends Service {
    * @returns {Promise<object>}
    */
   async importWallet({ mnemonic, passphrase, rememberSession }) {
+    this.unlockAttempts = 0;
     await this.#persistMnemonic(mnemonic, passphrase);
     return this.ensureReady({ mnemonic, rememberSession });
   }
@@ -131,6 +140,7 @@ export default class BreezTipWallet extends Service {
    * @returns {Promise<string>}
    */
   async createWallet({ passphrase, rememberSession }) {
+    this.unlockAttempts = 0;
     const mnemonic = await generateMnemonic();
     await this.#persistMnemonic(mnemonic, passphrase);
     await this.ensureReady({ mnemonic, rememberSession });
@@ -212,6 +222,25 @@ export default class BreezTipWallet extends Service {
         error
       );
     }
+  }
+
+  /**
+   * Clears any unlocked mnemonic from memory for this session.
+   */
+  clearSession() {
+    this.#sessionMnemonic = null;
+    this.isReady = false;
+    this.prepareSummary = null;
+    this.currentUserId = null;
+  }
+
+  #incrementUnlockAttempts() {
+    this.unlockAttempts += 1;
+    if (this.unlockAttempts > 3) {
+      // Primitive backoff: slow down repeated passphrase attempts
+      return new Promise((resolve) => setTimeout(resolve, 500 * this.unlockAttempts));
+    }
+    return Promise.resolve();
   }
 
   async #persistMnemonic(mnemonic, passphrase) {

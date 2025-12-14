@@ -16,7 +16,7 @@ Client-side Lightning tipping (Path A) powered by the Breez SDK Liquid (WASM). P
 2. Add a Breez SDK Liquid API key (`breez_tip_breez_api_key`) and pick a network.
 3. Ask admins to update CSP for WASM:
    - Add `wasm-unsafe-eval` to `content_security_policy_script_src`.
-   - Ensure any required Breez endpoints are allowed in `content_security_policy_connect_src` if you override it.
+   - If you restrict `content_security_policy_connect_src`, allow Breez endpoints used by the SDK (e.g. Breez API hosts).
 4. Users set their receiver in Preferences → Profile → Breez tipping.
 
 ## CSP troubleshooting

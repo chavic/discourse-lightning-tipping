@@ -75,6 +75,7 @@ export default class BreezTipModal extends Component {
    * @type {"idle"|"preparing"|"sending"|"success"|"ready"}
    */
   @tracked status = "idle";
+  @tracked unlockDelayMs = 0;
 
   get title() {
     return i18n("breez_tip.modal.title", {
@@ -105,6 +106,10 @@ export default class BreezTipModal extends Component {
     return this.breezTipWallet.isReady;
   }
 
+  get walletLocked() {
+    return !this.walletUnlocked;
+  }
+
   get canSend() {
     return (
       this.walletUnlocked &&
@@ -127,6 +132,10 @@ export default class BreezTipModal extends Component {
     return !this.canSend;
   }
 
+  get sendDisabled() {
+    return this.isSendDisabled || this.isSelfTip;
+  }
+
   get sendButtonLabel() {
     return i18n(
       this.status === "sending" ? "breez_tip.modal.sending" : "breez_tip.modal.send"
@@ -135,6 +144,13 @@ export default class BreezTipModal extends Component {
 
   get isSuccess() {
     return this.status === "success";
+  }
+
+  get isSelfTip() {
+    const currentUserId = this.breezTipWallet?.currentUserId;
+    const postUserId = this.args.model?.post?.user_id;
+
+    return currentUserId && postUserId && currentUserId === postUserId;
   }
 
   /**
@@ -196,8 +212,14 @@ export default class BreezTipModal extends Component {
   async unlockExisting() {
     this.errorMessage = null;
     try {
+      if (this.breezTipWallet.unlockAttempts > 3) {
+        this.unlockDelayMs = 500 * this.breezTipWallet.unlockAttempts;
+        await new Promise((resolve) => setTimeout(resolve, this.unlockDelayMs));
+      }
+
       await this.breezTipWallet.unlockStoredWallet(this.passphrase, this.rememberSession);
       this.status = "ready";
+      this.unlockDelayMs = 0;
     } catch (error) {
       this.errorMessage = error.message;
     }
@@ -245,6 +267,10 @@ export default class BreezTipModal extends Component {
    */
   @action
   async sendTip() {
+    if (this.isSelfTip) {
+      this.errorMessage = i18n("breez_tip.modal.self_tip");
+      return;
+    }
     if (!this.isAmountValid) {
       this.errorMessage = i18n("breez_tip.modal.invalid_amount", {
         min: this.siteSettings.breez_tip_min_sat,
@@ -353,6 +379,12 @@ export default class BreezTipModal extends Component {
             @label="breez_tip.modal.create_wallet"
             @disabled={{this.breezTipWallet.isLoading}}
           />
+          <DButton
+            class="btn btn-danger"
+            @action={{this.breezTipWallet.clearSession}}
+            @label="preferences.log_out"
+            @disabled={{this.walletLocked}}
+          />
         </div>
 
         <div class="breez-tip-modal__row">
@@ -379,19 +411,25 @@ export default class BreezTipModal extends Component {
         </div>
       {{/if}}
 
-      {{#if this.errorMessage}}
-        <div class="breez-tip-modal__error">
-          {{this.errorMessage}}
-        </div>
-      {{/if}}
+        {{#if this.errorMessage}}
+          <div class="breez-tip-modal__error">
+            {{this.errorMessage}}
+          </div>
+        {{/if}}
 
-      <div class="breez-tip-modal__footer">
+        {{#if this.isSelfTip}}
+          <div class="breez-tip-modal__error">
+            {{i18n "breez_tip.modal.self_tip"}}
+          </div>
+        {{/if}}
+
+        <div class="breez-tip-modal__footer">
         <ConditionalLoadingSpinner @condition={{this.isBusy}}>
           <DButton
             class="btn-primary"
             @action={{this.sendTip}}
             @label={{this.sendButtonLabel}}
-            @disabled={{this.isSendDisabled}}
+            @disabled={{this.sendDisabled}}
           />
         </ConditionalLoadingSpinner>
         {{#if this.isSuccess}}

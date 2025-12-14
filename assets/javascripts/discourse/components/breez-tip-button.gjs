@@ -10,7 +10,11 @@ import BreezTipModal from "./breez-tip-modal";
  */
 export default class BreezTipButton extends Component {
   static shouldRender({ post }) {
-    return Boolean(post?.breez_tip_receiver);
+    const currentUser = post?.get?.("currentUser") || null;
+    const hasReceiver = Boolean(post?.breez_tip_receiver);
+    const isSelf = currentUser && currentUser.id === post?.user_id;
+
+    return hasReceiver && !isSelf;
   }
 
   @service modal;

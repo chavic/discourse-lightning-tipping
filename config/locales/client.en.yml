@@ -8,6 +8,7 @@ en:
     breez_tip:
       button: "Tip"
       csp_warning: "Breez WASM blocked by CSP. Add 'wasm-unsafe-eval' to content_security_policy_script_src."
+      csp_connect: "Allow Breez endpoints in content_security_policy_connect_src if restricted."
       modal:
         title: "Send a tip to %{username}"
         receiver: "Receiver"
@@ -30,6 +31,7 @@ en:
         invalid_amount: "Enter at least %{min} sats"
         no_wallet: "Unlock or import your Breez wallet first."
         destination: "Destination"
+        self_tip: "You can’t tip yourself."
       preferences:
         title: "Breez tipping"
         description: "Allow others to tip you directly via Breez. Tips go to this receiver."
