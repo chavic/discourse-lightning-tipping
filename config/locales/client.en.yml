@@ -3,7 +3,37 @@ en:
     admin:
       site_settings:
         categories:
-          TODO_plugin_name: "Plugin Name"
+          breez_tip: "Breez tipping"
   js:
-    discourse_plugin_name:
-      placeholder: placeholder
+    breez_tip:
+      button: "Tip"
+      csp_warning: "Breez WASM blocked by CSP. Add 'wasm-unsafe-eval' to content_security_policy_script_src."
+      modal:
+        title: "Send a tip to %{username}"
+        receiver: "Receiver"
+        amount_label: "Amount (sats)"
+        custom_amount: "Custom amount"
+        unlock: "Unlock Breez wallet"
+        create_wallet: "Create wallet"
+        import_wallet: "Import wallet"
+        mnemonic_label: "Recovery phrase"
+        passphrase_label: "Wallet passphrase"
+        remember_session: "Remember until logout"
+        send: "Send tip"
+        sending: "Sending..."
+        preparing: "Preparing payment..."
+        success: "Tip sent!"
+        fees_label: "Fees"
+        summary_label: "Summary"
+        network_label: "Network"
+        connect_error: "Unable to load Breez SDK. Check CSP and network settings."
+        invalid_amount: "Enter at least %{min} sats"
+        no_wallet: "Unlock or import your Breez wallet first."
+        destination: "Destination"
+      preferences:
+        title: "Breez tipping"
+        description: "Allow others to tip you directly via Breez. Tips go to this receiver."
+        receiver_label: "Receiver (Lightning Address, LNURL-pay, etc.)"
+        save: "Save receiver"
+        saved: "Receiver saved"
+        saving: "Saving..."

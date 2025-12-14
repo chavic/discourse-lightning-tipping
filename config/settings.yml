@@ -1,4 +1,22 @@
-TODO_plugin_name:
-  plugin_name_enabled:
+breez_tip:
+  breez_tip_enabled:
+    default: false
+    client: true
+  breez_tip_default_sat:
+    default: 100
+    min: 1
+    client: true
+  breez_tip_min_sat:
+    default: 21
+    min: 1
+    client: true
+  breez_tip_network:
+    default: "mainnet"
+    enum: "mainnet|testnet"
+    client: true
+  breez_tip_breez_api_key:
+    default: ""
+    client: true
+  breez_tip_debug:
     default: false
     client: true

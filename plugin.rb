@@ -1,21 +1,32 @@
 # frozen_string_literal: true
 
-# name: discourse-plugin-name
-# about: TODO
-# meta_topic_id: TODO
-# version: 0.0.1
-# authors: Discourse
-# url: TODO
-# required_version: 2.7.0
+# name: discourse-breez-tipping
+# about: Lightning tipping via Breez SDK Liquid (Path A, client-side custody)
+# version: 0.1.0
+# authors: Discourse, Breez
+# url: https://github.com/discourse/discourse
+# required_version: 3.3.0
 
-enabled_site_setting :plugin_name_enabled
+enabled_site_setting :breez_tip_enabled
 
-module ::MyPluginModule
-  PLUGIN_NAME = "discourse-plugin-name"
+module ::BreezTip
+  PLUGIN_NAME = "discourse-breez-tipping"
+  RECEIVER_CUSTOM_FIELD = "breez_tip_receiver"
 end
 
-require_relative "lib/my_plugin_module/engine"
+register_asset "stylesheets/common/breez-tip.scss"
 
-after_initialize do
-  # Code which should run after Rails has finished booting
+require_relative "lib/breez_tip/engine"
+require_relative "lib/breez_tip/receiver_validator"
+
+add_to_serializer(:post, :breez_tip_receiver, include_condition: -> { SiteSetting.breez_tip_enabled? }) do
+  object.user&.custom_fields&.[](BreezTip::RECEIVER_CUSTOM_FIELD)
+end
+
+add_to_serializer(
+  :current_user,
+  :breez_tip_receiver,
+  include_condition: -> { SiteSetting.breez_tip_enabled? }
+) do
+  object.custom_fields[BreezTip::RECEIVER_CUSTOM_FIELD]
 end

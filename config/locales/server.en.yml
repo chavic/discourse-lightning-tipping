@@ -1,1 +1,16 @@
 en:
+  site_settings:
+    breez_tip_enabled: "Enable Breez tipping via Breez SDK Liquid"
+    breez_tip_default_sat: "Default sat amount suggested in the Tip modal"
+    breez_tip_min_sat: "Minimum sat amount allowed in the Tip modal"
+    breez_tip_network: "Breez network to use (mainnet or testnet)"
+    breez_tip_breez_api_key: "Breez SDK Liquid API key (public identifier for this forum)"
+    breez_tip_debug: "Enable verbose Breez tipping debug logs in the client"
+  breez_tip:
+    validation:
+      receiver_missing: "Add a Lightning receiver address"
+      receiver_too_long: "Receiver is too long (max %{max} characters)"
+      receiver_whitespace: "Receiver cannot contain whitespace"
+    errors:
+      not_enabled: "Breez tipping is not enabled."
+      csp_blocked: "Breez WASM failed to load. Add 'wasm-unsafe-eval' to content_security_policy_script_src and reload."
