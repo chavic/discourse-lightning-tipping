@@ -1,0 +1,36 @@
+# frozen_string_literal: true
+
+module BreezTip
+  class ReceiverValidator
+    MAX_LENGTH = 200
+
+    def initialize(receiver)
+      @receiver = receiver.to_s.strip
+      @errors = []
+    end
+
+    attr_reader :errors
+
+    def valid?
+      @errors.clear
+      validate_presence
+      validate_length
+      validate_whitespace
+      errors.empty?
+    end
+
+    private
+
+    def validate_presence
+      errors << I18n.t("breez_tip.validation.receiver_missing") if @receiver.blank?
+    end
+
+    def validate_length
+      errors << I18n.t("breez_tip.validation.receiver_too_long", max: MAX_LENGTH) if @receiver.length > MAX_LENGTH
+    end
+
+    def validate_whitespace
+      errors << I18n.t("breez_tip.validation.receiver_whitespace") if @receiver.match?(/\s/)
+    end
+  end
+end
