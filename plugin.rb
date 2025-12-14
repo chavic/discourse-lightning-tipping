@@ -30,3 +30,7 @@ add_to_serializer(
 ) do
   object.custom_fields[BreezTip::RECEIVER_CUSTOM_FIELD]
 end
+
+after_initialize do
+  DiscoursePluginRegistry.tracked_post_custom_fields << BreezTip::RECEIVER_CUSTOM_FIELD
+end
