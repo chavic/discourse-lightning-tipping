@@ -5,6 +5,7 @@ module ::BreezTip
     requires_plugin ::BreezTip::PLUGIN_NAME
     before_action :ensure_enabled
     before_action :ensure_logged_in
+    before_action :ensure_can_edit_receiver
 
     def update
       receiver = params.require(:receiver).to_s.strip
@@ -28,10 +29,10 @@ module ::BreezTip
     private
 
     def ensure_enabled
-      raise Discourse::NotFound unless SiteSetting.breez_tip_enabled
+      raise Discourse::NotFound unless SiteSetting.breez_tip_enabled?
     end
 
-    def ensure_logged_in
+    def ensure_can_edit_receiver
       guardian.ensure_can_edit!(current_user)
     end
 

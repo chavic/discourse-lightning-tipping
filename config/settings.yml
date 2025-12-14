@@ -11,8 +11,11 @@ breez_tip:
     min: 1
     client: true
   breez_tip_network:
+    type: enum
     default: "mainnet"
-    enum: "mainnet|testnet"
+    choices:
+      - "mainnet"
+      - "testnet"
     client: true
   breez_tip_breez_api_key:
     default: ""

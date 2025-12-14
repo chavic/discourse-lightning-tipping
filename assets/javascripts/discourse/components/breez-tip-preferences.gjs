@@ -72,9 +72,9 @@ export default class BreezTipPreferences extends Component {
       });
     }
 
-    const looksLikeLightningAddress = trimmed.match(/\A[^@\s]+@[^@\s]+\.[^@\s]+\z/);
+    const looksLikeLightningAddress = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(trimmed);
     const looksLikeLnurl = trimmed.toLowerCase().startsWith("lnurl");
-    const looksLikeUrl = trimmed.match(/^https?:\/\//i);
+    const looksLikeUrl = /^https?:\/\//i.test(trimmed);
 
     if (trimmed && !(looksLikeLightningAddress || looksLikeLnurl || looksLikeUrl)) {
       addError("receiver", {
