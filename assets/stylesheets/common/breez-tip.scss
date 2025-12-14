@@ -1,0 +1,75 @@
+.breez-tip-modal {
+  .breez-tip-modal__section {
+    margin-bottom: 1em;
+  }
+
+  .breez-tip-modal__row {
+    margin-bottom: 0.5em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35em;
+  }
+
+  .breez-tip-modal__label {
+    font-weight: bold;
+  }
+
+  .breez-tip-modal__receiver {
+    background: var(--secondary-very-high);
+    padding: 0.25em 0.5em;
+    border-radius: 4px;
+    word-break: break-all;
+  }
+
+  .breez-tip-modal__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
+  }
+
+  .breez-tip-modal__chip.is-selected {
+    background: var(--tertiary);
+    color: var(--tertiary-low);
+  }
+
+  .breez-tip-modal__custom input {
+    width: 100%;
+  }
+
+  .breez-tip-modal__actions {
+    display: flex;
+    gap: 0.5em;
+    flex-wrap: wrap;
+  }
+
+  .breez-tip-modal__alert {
+    background: var(--highlight-bg);
+    padding: 0.5em;
+    border-radius: 4px;
+    word-break: break-word;
+  }
+
+  .breez-tip-modal__error {
+    color: var(--danger);
+    margin-top: 0.5em;
+  }
+
+  .breez-tip-modal__success {
+    color: var(--success);
+    margin-left: 0.5em;
+  }
+}
+
+.breez-tip-preferences {
+  margin-top: 1em;
+
+  .breez-tip-preferences__copy {
+    color: var(--primary-med-or-secondary-low);
+  }
+
+  .breez-tip-preferences__saved {
+    color: var(--success);
+    margin-left: 0.5em;
+    font-weight: bold;
+  }
+}
